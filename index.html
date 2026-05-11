@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JaiBot • Jai Foundations | Intelligent Business Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #1e40af;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+        }
+
+        .three-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+
+        .pillar-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .pillar-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .pillar-btn.active {
+            border-color: #1e40af;
+            background-color: #f0f4ff;
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #1e40af;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .business-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .three-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .metric {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center shadow-inner">
+                        <span class="text-white text-3xl font-black tracking-tighter">J</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">JaiBot</span>
+                        <span class="text-xs font-medium text-slate-500 tracking-[2px] block -mt-1">by JAI FOUNDATIONS</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#services" class="nav-link text-slate-600 hover:text-slate-900">Services</a>
+                    <a href="#demo" class="nav-link text-slate-600 hover:text-slate-900">3D Experience</a>
+                    <a href="#roadmap" class="nav-link text-slate-600 hover:text-slate-900">Roadmap Generator</a>
+                    <a href="#how" class="nav-link text-slate-600 hover:text-slate-900">How it Works</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <button onclick="document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' })" 
+                            class="hidden md:block px-5 py-2.5 text-sm font-semibold border border-slate-300 hover:bg-slate-100 rounded-3xl transition">
+                        Try Demo
+                    </button>
+                    <button onclick="contactJaiBot()" 
+                            class="px-6 py-2.5 bg-slate-900 hover:bg-black text-white text-sm font-semibold rounded-3xl transition flex items-center gap-x-2">
+                        <i class="fas fa-comments text-xs"></i>
+                        <span>Talk to JaiBot</span>
+                    </button>
+                    
+                    <!-- Mobile menu -->
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-slate-500" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-screen-xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid md:grid-cols-12 gap-x-8 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-x-2 bg-white shadow-sm border border-slate-200 rounded-3xl px-4 py-1.5 mb-6">
+                    <div class="flex -space-x-1">
+                        <div class="w-6 h-6 bg-emerald-400 rounded-full border border-white"></div>
+                        <div class="w-6 h-6 bg-indigo-400 rounded-full border border-white"></div>
+                    </div>
+                    <span class="text-xs font-semibold tracking-wider text-emerald-600">TRUSTED BY 2,400+ ENTREPRENEURS</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl leading-[1.05] font-display tracking-tighter font-semibold">
+                    Your intelligent<br>business companion.
+                </h1>
+                <p class="mt-6 max-w-lg text-xl text-slate-600">
+                    JaiBot helps aspiring and current entrepreneurs start, manage, and grow successful businesses — with practical guidance and immersive 3D experiences.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4 mt-9">
+                    <button onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 h-14 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition text-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-indigo-600/30">
+                        <span>Explore 3D Experience</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-7 h-14 border border-slate-300 hover:bg-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-2 transition">
+                        <span>Generate Roadmap</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 mt-10 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                        <span class="text-slate-600">Free to start</span>
+                    </div>
+                    <div class="flex items-center gap-x-2">
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                        <span class="text-slate-600">No credit card required</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero visual -->
+            <div class="md:col-span-5 mt-10 md:mt-0">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-2">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[18px] p-6 text-white relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <div class="text-xs tracking-[1.5px] opacity-60">LIVE DEMO</div>
+                                <div class="text-2xl font-semibold tracking-tight mt-1">JaiBot 3D</div>
+                            </div>
+                            <div class="px-3 py-1 bg-white/10 backdrop-blur rounded-2xl text-xs font-medium flex items-center gap-x-1.5">
+                                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                                <span>Interactive</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 flex items-end justify-between">
+                            <div>
+                                <div class="text-5xl font-display font-bold tracking-tighter">94k</div>
+                                <div class="text-xs opacity-75">Businesses guided this month</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="inline-flex items-center text-xs bg-white/10 px-3 py-1 rounded-2xl">
+                                    <i class="fas fa-globe mr-1.5"></i>
+                                    <span>127 countries</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust bar -->
+    <div class="border-y border-slate-200 bg-white py-5">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center md:justify-between items-center gap-x-10 gap-y-4 opacity-75">
+                <div class="text-xs font-semibold tracking-widest">FEATURED IN</div>
+                <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-500">
+                    <div>YourStory</div>
+                    <div>Inc42</div>
+                    <div>Entrepreneur India</div>
+                    <div>MSME Ministry</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="max-w-screen-xl mx-auto px-6 pt-20 pb-16">
+        <div class="text-center mb-12">
+            <div class="inline-block px-4 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold tracking-[1.5px] rounded-3xl mb-3">CORE COMPETENCIES</div>
+            <h2 class="section-header tracking-tight">Everything you need to<br>build a successful business</h2>
+            <p class="mt-4 max-w-md mx-auto text-slate-600">Practical, step-by-step guidance tailored for Indian entrepreneurs and global founders.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            <!-- Service 1 -->
+            <div class="business-card bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fas fa-lightbulb text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl tracking-tight">Startup Guidance</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Business idea selection, skill mapping, GST registration, Udyam Aadhaar, Shop License, and bank account setup.</p>
+                <div class="mt-5 text-xs font-medium text-blue-600 flex items-center gap-x-1 cursor-pointer" onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })">
+                    EXPLORE IN 3D <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="business-card bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fas fa-chart-line text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl tracking-tight">Strategy &amp; Growth</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Marketing plans, branding, competitor analysis, customer acquisition, sales funnels, and social media growth strategies.</p>
+                <div class="mt-5 text-xs font-medium text-violet-600 flex items-center gap-x-1 cursor-pointer" onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })">
+                    EXPLORE IN 3D <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="business-card bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fas fa-wallet text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl tracking-tight">Financial Planning</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Minimum capital estimates, investment breakdowns, loan options (Mudra, MSME), cash flow management &amp; emergency funds.</p>
+                <div class="mt-5 text-xs font-medium text-emerald-600 flex items-center gap-x-1 cursor-pointer" onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })">
+                    EXPLORE IN 3D <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="business-card bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fas fa-cube text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl tracking-tight">3D Website Design</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Build immersive websites using Three.js, Spline, Webflow + 3D embeds, Blender &amp; Babylon.js. Design → Export → Integrate.</p>
+                <div class="mt-5 text-xs font-medium text-pink-600 flex items-center gap-x-1 cursor-pointer" onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })">
+                    EXPLORE IN 3D <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                </div>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="business-card bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fas fa-map-marked text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl tracking-tight">Personalized Roadmaps</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Custom step-by-step business plans based on your budget, online/offline model, website needs, and 3D design preference.</p>
+                <div class="mt-5 text-xs font-medium text-orange-600 flex items-center gap-x-1 cursor-pointer" onclick="document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' })">
+                    GENERATE YOURS <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Experience Section -->
+    <section id="demo" class="bg-white border-y border-slate-200 py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-y-4">
+                <div>
+                    <div class="flex items-center gap-x-3">
+                        <span class="px-4 py-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold tracking-widest rounded-3xl">IMMERSIVE</span>
+                        <span class="text-xs font-semibold text-pink-600 tracking-wider">POWERED BY THREE.JS</span>
+                    </div>
+                    <h2 class="section-header tracking-tight mt-3">Experience JaiBot in 3D</h2>
+                    <p class="text-slate-600 max-w-md mt-2">Click the pillars or use the panel to explore our 5 core support areas. Drag to rotate • Scroll to zoom.</p>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <button id="auto-rotate-btn"
+                            class="px-5 h-11 flex items-center gap-x-2 text-sm font-semibold border border-slate-300 hover:bg-slate-50 active:bg-white rounded-3xl transition"
+                            onclick="toggleAutoRotate()">
+                        <i class="fas fa-pause mr-1.5"></i> 
+                        <span id="rotate-text">Pause Rotation</span>
+                    </button>
+                    <button onclick="resetView()"
+                            class="px-5 h-11 flex items-center gap-x-2 text-sm font-semibold border border-slate-300 hover:bg-slate-50 active:bg-white rounded-3xl transition">
+                        <i class="fas fa-undo mr-1.5"></i> 
+                        <span>Reset View</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-6">
+                <!-- 3D Canvas -->
+                <div class="lg:col-span-3">
+                    <div class="three-container bg-slate-900 p-1.5 rounded-3xl shadow-inner" style="height: 460px;">
+                        <canvas id="three-canvas" class="three-canvas w-full h-full"></canvas>
+                    </div>
+                    <div class="flex justify-center mt-3">
+                        <div class="text-[10px] text-slate-400 flex items-center gap-x-4">
+                            <div class="flex items-center gap-x-1"><i class="fas fa-mouse"></i> <span class="font-mono text-xs">DRAG TO ROTATE</span></div>
+                            <div class="flex items-center gap-x-1"><i class="fas fa-search-plus"></i> <span class="font-mono text-xs">SCROLL TO ZOOM</span></div>
+                            <div class="flex items-center gap-x-1"><i class="fas fa-hand-pointer"></i> <span class="font-mono text-xs">CLICK PILLARS</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controls & Info -->
+                <div class="lg:col-span-2 space-y-5">
+                    <div>
+                        <h4 class="font-semibold tracking-tight mb-3 px-1 text-lg">Business Pillars</h4>
+                        <div id="pillars-list" class="space-y-[5px]"></div>
+                    </div>
+                    
+                    <!-- Info Panel -->
+                    <div id="info-panel" 
+                         class="bg-white border border-slate-200 shadow-sm rounded-3xl p-5 min-h-[158px] flex flex-col">
+                        <div class="flex-1">
+                            <p class="text-sm text-slate-500">Select any pillar from the list or click directly on the 3D model to explore how JaiBot can support that area of your business.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <p class="text-xs text-slate-500">This 3D experience demonstrates the exact type of immersive website we help entrepreneurs build for their own brands.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Generator -->
+    <section id="roadmap" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-block px-4 py-1 bg-orange-100 text-orange-700 rounded-3xl text-xs font-bold tracking-widest mb-3">PERSONALIZED FOR YOU</div>
+                <h2 class="section-header tracking-tight">Generate your custom<br>business roadmap in seconds</h2>
+                <p class="mt-3 text-slate-600">Answer 5 simple questions and get a practical, step-by-step plan tailored to your situation.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 shadow-xl shadow-slate-200/60 rounded-3xl p-8 md:p-9">
+                <form id="roadmap-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-slate-700">1. What specific business do you want to start?</label>
+                        <input type="text" id="q1" required placeholder="e.g. Sustainable fashion brand or Cloud kitchen specializing in healthy meals"
+                               class="w-full border border-slate-300 focus:border-indigo-400 transition px-5 h-[52px] rounded-2xl text-sm placeholder:text-slate-400">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-slate-700">2. Your estimated starting budget?</label>
+                            <select id="q2" class="w-full border border-slate-300 focus:border-indigo-400 transition px-5 h-[52px] rounded-2xl text-sm bg-white">
+                                <option value="low">Under ₹5 Lakhs (Lean / Bootstrap)</option>
+                                <option value="medium" selected>₹5 – 25 Lakhs</option>
+                                <option value="high">Above ₹25 Lakhs (Well-funded)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-slate-700">3. Will this be online, offline, or both?</label>
+                            <select id="q3" class="w-full border border-slate-300 focus:border-indigo-400 transition px-5 h-[52px] rounded-2xl text-sm bg-white">
+                                <option value="online">Online only</option>
+                                <option value="offline">Offline / Physical location</option>
+                                <option value="both" selected>Both online &amp; offline</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-slate-700">4. Do you need a website or mobile app?</label>
+                            <select id="q4" class="w-full border border-slate-300 focus:border-indigo-400 transition px-5 h-[52px] rounded-2xl text-sm bg-white">
+                                <option value="no">Not right now</option>
+                                <option value="website" selected>Yes — Professional website</option>
+                                <option value="app">Yes — Mobile app</option>
+                                <option value="both">Both website + app</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-slate-700">5. Would you like a 3D/immersive website?</label>
+                            <select id="q5" class="w-full border border-slate-300 focus:border-indigo-400 transition px-5 h-[52px] rounded-2xl text-sm bg-white">
+                                <option value="yes" selected>Yes — Make it stand out with 3D!</option>
+                                <option value="no">No — Keep it clean and simple</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit"
+                            class="w-full h-14 mt-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:brightness-105 active:brightness-95 transition text-white font-bold tracking-wide rounded-2xl flex items-center justify-center gap-x-3 text-base shadow-lg shadow-indigo-600/30">
+                        <span>GENERATE MY PERSONALIZED ROADMAP</span>
+                        <i class="fas fa-magic"></i>
+                    </button>
+                </form>
+                
+                <!-- Result -->
+                <div id="roadmap-result" class="hidden mt-8 border-t pt-8"></div>
+            </div>
+            
+            <p class="text-center text-xs text-slate-500 mt-5">This is a live demonstration. In a real conversation with JaiBot, you’ll receive even more detailed and customized guidance.</p>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how" class="bg-slate-900 text-white py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-header tracking-tight">How JaiBot works with you</h2>
+                <p class="text-slate-400 max-w-sm mx-auto mt-3">Simple. Practical. Actionable. Every step of the way.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div class="bg-white/5 border border-white/10 backdrop-blur p-6 rounded-3xl">
+                    <div class="step-number mb-5">01</div>
+                    <div class="font-semibold text-xl tracking-tight">Share your vision</div>
+                    <p class="mt-3 text-sm text-slate-300 leading-relaxed">Tell us your business idea, budget, and goals through our simple questionnaire.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 backdrop-blur p-6 rounded-3xl">
+                    <div class="step-number mb-5">02</div>
+                    <div class="font-semibold text-xl tracking-tight">Get your roadmap</div>
+                    <p class="mt-3 text-sm text-slate-300 leading-relaxed">Receive a clear, numbered action plan covering legal, finance, marketing, and tech setup.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 backdrop-blur p-6 rounded-3xl">
+                    <div class="step-number mb-5">03</div>
+                    <div class="font-semibold text-xl tracking-tight">Build with support</div>
+                    <p class="mt-3 text-sm text-slate-300 leading-relaxed">Follow step-by-step instructions. Ask JaiBot anytime for clarifications or updates to your plan.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 backdrop-blur p-6 rounded-3xl">
+                    <div class="step-number mb-5">04</div>
+                    <div class="font-semibold text-xl tracking-tight">Launch &amp; grow</div>
+                    <p class="mt-3 text-sm text-slate-300 leading-relaxed">We continue supporting you with marketing strategies, financial tracking, and even 3D website upgrades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <div class="max-w-screen-xl mx-auto px-6 py-14 text-center">
+        <div class="max-w-lg mx-auto">
+            <h3 class="text-3xl font-display tracking-tight">Ready to start building your future?</h3>
+            <p class="mt-3 text-slate-600">JaiBot is here to guide you — whether you're just getting started or scaling to the next level.</p>
+            
+            <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-9 h-14 bg-slate-900 hover:bg-black text-white rounded-3xl font-semibold flex-1 sm:flex-none transition">
+                    Generate My Roadmap Now
+                </button>
+                <button onclick="contactJaiBot()" 
+                        class="px-9 h-14 border border-slate-300 hover:bg-slate-50 rounded-3xl font-semibold flex-1 sm:flex-none transition">
+                    Chat with JaiBot
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-8">
+        <div class="max-w-screen-xl mx-auto px-6 text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-y-3">
+            <div>© 2026 Jai Foundations. Built with care for Indian entrepreneurs.</div>
+            <div class="flex gap-x-5">
+                <span class="cursor-pointer hover:text-slate-700">Privacy</span>
+                <span class="cursor-pointer hover:text-slate-700">Terms</span>
+                <span onclick="window.location.reload()" class="cursor-pointer hover:text-slate-700">Reload Demo</span>
+            </div>
+            <div class="text-[10px] font-mono">This is a fully functional standalone demo. Ready to publish.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#1e40af');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'display': ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+        
+        // Three.js 3D Scene
+        let scene, camera, renderer;
+        let controlsGroup;
+        let pillarMeshes = [];
+        let selectedMesh = null;
+        let autoRotate = true;
+        let isDragging = false;
+        let previousMouseX = 0;
+        let previousMouseY = 0;
+        let raycaster, mouse;
+        
+        const pillarData = [
+            {
+                id: 1,
+                name: "Startup Guidance",
+                short: "Idea selection & legal setup",
+                full: "We guide you through choosing the right business idea, mapping required skills, and completing all legal registrations including GST, Udyam Aadhaar, Shop & Establishment License, and opening a business bank account.",
+                color: 0x2563eb,
+                shape: "box",
+                angle: 0
+            },
+            {
+                id: 2,
+                name: "Strategy & Growth",
+                short: "Marketing, branding & sales",
+                full: "Get actionable marketing plans, branding strategies, competitor analysis, customer acquisition funnels, and social media growth tactics designed to maximize your profit and reach.",
+                color: 0x7c3aed,
+                shape: "sphere",
+                angle: 1.26
+            },
+            {
+                id: 3,
+                name: "Financial Planning",
+                short: "Capital, loans & cash flow",
+                full: "Receive clear estimates of minimum capital requirements, detailed investment breakdowns, guidance on government loans (Mudra, MSME), cash flow management systems, and building an emergency fund.",
+                color: 0x059669,
+                shape: "cylinder",
+                angle: 2.52
+            },
+            {
+                id: 4,
+                name: "3D Website Design",
+                short: "Immersive web experiences",
+                full: "Learn to build modern 3D websites using Three.js, Spline, Webflow with 3D embeds, Blender, and Babylon.js. Full workflow: Design → Export → Seamless website integration.",
+                color: 0xdb2777,
+                shape: "torus",
+                angle: 3.78
+            },
+            {
+                id: 5,
+                name: "Personalized Roadmaps",
+                short: "Custom step-by-step plans",
+                full: "Get a complete custom business roadmap based on your exact budget, online/offline preference, need for website/app, and interest in 3D design. Updated as your business evolves.",
+                color: 0xea580c,
+                shape: "cone",
+                angle: 5.04
+            }
+        ];
+        
+        function initThreeJS() {
+            const canvas = document.getElementById('three-canvas');
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ 
+                canvas: canvas, 
+                antialias: true,
+                alpha: false,
+                preserveDrawingBuffer: true
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+            renderer.shadowMap.enabled = true;
+            
+            // Scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.Fog(0x0f172a, 18, 45);
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(58, canvas.offsetWidth / canvas.offsetHeight, 0.5, 100);
+            camera.position.set(0, 5.5, 13.5);
+            camera.lookAt(0, 0.8, 0);
+            
+            // Controls group (everything that rotates)
+            controlsGroup = new THREE.Group();
+            scene.add(controlsGroup);
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+            scene.add(ambientLight);
+            
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(12, 25, 8);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+            
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 0.4);
+            scene.add(hemiLight);
+            
+            // Subtle ground plane
+            const groundGeo = new THREE.PlaneGeometry(38, 38);
+            const groundMat = new THREE.MeshPhongMaterial({ 
+                color: 0x1e2937, 
+                shininess: 8,
+                polygonOffset: true,
+                polygonOffsetFactor: 1
+            });
+            const ground = new THREE.Mesh(groundGeo, groundMat);
+            ground.rotation.x = -Math.PI * 0.5;
+            ground.position.y = -2.2;
+            scene.add(ground);
+            
+            // Create pillars
+            createPillars();
+            
+            // Central core (JaiBot symbol)
+            const coreGeometry = new THREE.SphereGeometry(1.35, 42, 42);
+            const coreMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x1e40af, 
+                shininess: 45,
+                specular: 0x111111,
+                emissive: 0x1e3a8a
+            });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            core.position.y = 0.6;
+            controlsGroup.add(core);
+            
+            // Small accent rings around core
+            const ringGeo = new THREE.TorusGeometry(2.1, 0.06, 16, 80);
+            const ringMat = new THREE.MeshPhongMaterial({ color: 0x64748b, shininess: 20 });
+            const ring1 = new THREE.Mesh(ringGeo, ringMat);
+            ring1.rotation.x = Math.PI * 0.5;
+            controlsGroup.add(ring1);
+            
+            const ring2 = new THREE.Mesh(ringGeo, ringMat);
+            ring2.rotation.x = Math.PI * 0.3;
+            ring2.rotation.y = Math.PI * 0.4;
+            controlsGroup.add(ring2);
+            
+            // Raycaster for interaction
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+            
+            // Event listeners
+            setupInteraction(canvas);
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                const width = canvas.offsetWidth;
+                const height = canvas.offsetHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            });
+            
+            // Initial slight rotation
+            controlsGroup.rotation.y = 0.6;
+            
+            // Start animation loop
+            animate();
+            
+            // Populate pillar list
+            populatePillarList();
+            
+            // Auto-select first pillar after short delay
+            setTimeout(() => {
+                if (pillarMeshes.length > 0 && !selectedMesh) {
+                    selectPillar(pillarMeshes[0].mesh);
+                }
+            }, 1200);
+        }
+        
+        function createPillars() {
+            pillarMeshes = [];
+            
+            pillarData.forEach((data, index) => {
+                let geometry;
+                const radius = 5.8;
+                const x = Math.cos(data.angle) * radius;
+                const z = Math.sin(data.angle) * radius;
+                
+                switch(data.shape) {
+                    case 'box':
+                        geometry = new THREE.BoxGeometry(1.55, 1.55, 1.55);
+                        break;
+                    case 'sphere':
+                        geometry = new THREE.SphereGeometry(1.0, 36, 36);
+                        break;
+                    case 'cylinder':
+                        geometry = new THREE.CylinderGeometry(0.72, 0.72, 1.85, 36);
+                        break;
+                    case 'torus':
+                        geometry = new THREE.TorusGeometry(0.95, 0.38, 18, 90);
+                        break;
+                    case 'cone':
+                        geometry = new THREE.ConeGeometry(0.95, 2.1, 36);
+                        break;
+                    default:
+                        geometry = new THREE.BoxGeometry(1.4, 1.4, 1.4);
+                }
+                
+                const material = new THREE.MeshPhongMaterial({
+                    color: data.color,
+                    shininess: 32,
+                    specular: 0x222222,
+                    flatShading: data.shape === 'box'
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(x, 0.7, z);
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                
+                // Add slight individual rotation for visual interest
+                if (data.shape === 'torus') {
+                    mesh.rotation.x = Math.PI * 0.5;
+                }
+                if (data.shape === 'cone') {
+                    mesh.rotation.z = Math.PI * 0.08;
+                }
+                
+                controlsGroup.add(mesh);
+                
+                // Store reference
+                pillarMeshes.push({ mesh, data });
+                
+                // Add subtle label ring below each
+                const labelRing = new THREE.Mesh(
+                    new THREE.TorusGeometry(1.35, 0.035, 12, 60),
+                    new THREE.MeshPhongMaterial({ color: 0x475569, shininess: 5 })
+                );
+                labelRing.position.set(x, -0.05, z);
+                labelRing.rotation.x = Math.PI * 0.5;
+                controlsGroup.add(labelRing);
+            });
+        }
+        
+        function setupInteraction(canvas) {
+            // Mouse drag to rotate
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+                autoRotate = false;
+                updateRotateButton();
+            });
+            
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            canvas.addEventListener('mouseleave', () => {
+                isDragging = false;
+            });
+            
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const deltaX = e.clientX - previousMouseX;
+                const deltaY = e.clientY - previousMouseY;
+                
+                controlsGroup.rotation.y += deltaX * 0.0045;
+                controlsGroup.rotation.x += deltaY * 0.004;
+                
+                // Clamp vertical rotation
+                controlsGroup.rotation.x = Math.max(-1.35, Math.min(1.35, controlsGroup.rotation.x));
+                
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+            });
+            
+            // Zoom with wheel
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const zoomSpeed = 0.85;
+                camera.position.z += e.deltaY * 0.028 * zoomSpeed;
+                camera.position.z = Math.max(6.5, Math.min(24, camera.position.z));
+            }, { passive: false });
+            
+            // Click to select pillar
+            canvas.addEventListener('click', (event) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+                
+                raycaster.setFromCamera(mouse, camera);
+                
+                const intersects = raycaster.intersectObjects(
+                    pillarMeshes.map(p => p.mesh), 
+                    false
+                );
+                
+                if (intersects.length > 0) {
+                    const clickedMesh = intersects[0].object;
+                    selectPillar(clickedMesh);
+                    
+                    // Briefly stop auto-rotate on click
+                    if (autoRotate) {
+                        autoRotate = false;
+                        updateRotateButton();
+                        setTimeout(() => {
+                            if (!isDragging) {
+                                autoRotate = true;
+                                updateRotateButton();
+                            }
+                        }, 2800);
+                    }
+                }
+            });
+            
+            // Touch support for mobile
+            let touchStartX = 0, touchStartY = 0;
+            
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    autoRotate = false;
+                    updateRotateButton();
+                }
+            });
+            
+            canvas.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+            
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                
+                const deltaX = e.touches[0].clientX - touchStartX;
+                const deltaY = e.touches[0].clientY - touchStartY;
+                
+                controlsGroup.rotation.y += deltaX * 0.0045;
+                controlsGroup.rotation.x += deltaY * 0.0035;
+                controlsGroup.rotation.x = Math.max(-1.35, Math.min(1.35, controlsGroup.rotation.x));
+                
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            });
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (autoRotate && !isDragging) {
+                controlsGroup.rotation.y += 0.0028;
+            }
+            
+            // Gentle bob animation for core
+            if (controlsGroup.children.length > 0) {
+                const core = controlsGroup.children.find(c => c.geometry && c.geometry.type === 'SphereGeometry' && c.position.y > 0.5);
+                if (core) {
+                    core.position.y = 0.6 + Math.sin(Date.now() / 900) * 0.08;
+                }
+            }
+            
+            renderer.render(scene, camera);
+        }
+        
+        function populatePillarList() {
+            const container = document.getElementById('pillars-list');
+            container.innerHTML = '';
+            
+            pillarData.forEach((data) => {
+                const btn = document.createElement('button');
+                btn.className = `pillar-btn w-full flex items-center gap-x-3.5 text-left px-4 py-[13px] rounded-2xl border border-slate-200 hover:border-slate-300 bg-white active:bg-slate-50`;
+                
+                const colorHex = '#' + data.color.toString(16).padStart(6, '0');
+                
+                btn.innerHTML = `
+                    <div class="w-[34px] h-[34px] flex-shrink-0 rounded-2xl flex items-center justify-center" style="background-color: ${colorHex}20; border: 1.5px solid ${colorHex}">
+                        <i class="fas fa-layer-group text-lg" style="color: ${colorHex}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1 pr-1">
+                        <div class="font-semibold text-[15px] tracking-tight">${data.name}</div>
+                        <div class="text-xs text-slate-500 leading-none mt-px">${data.short}</div>
+                    </div>
+                `;
+                
+                btn.onclick = () => {
+                    const found = pillarMeshes.find(p => p.data.id === data.id);
+                    if (found) {
+                        // Rotate group so pillar faces front
+                        const targetY = -data.angle + (Math.PI * 0.5);
+                        controlsGroup.rotation.y = targetY;
+                        
+                        // Select it
+                        selectPillar(found.mesh);
+                        
+                        // Briefly pause auto rotate
+                        const wasAuto = autoRotate;
+                        autoRotate = false;
+                        updateRotateButton();
+                        
+                        setTimeout(() => {
+                            if (!isDragging && wasAuto) {
+                                autoRotate = true;
+                                updateRotateButton();
+                            }
+                        }, 2200);
+                    }
+                };
+                
+                container.appendChild(btn);
+            });
+        }
+        
+        function selectPillar(mesh) {
+            // Deselect previous
+            if (selectedMesh) {
+                const prevData = pillarMeshes.find(p => p.mesh === selectedMesh);
+                if (prevData) {
+                    selectedMesh.material.emissive.setHex(0x000000);
+                    selectedMesh.scale.set(1, 1, 1);
+                }
+            }
+            
+            selectedMesh = mesh;
+            
+            // Highlight
+            mesh.material.emissive.setHex(0x333333);
+            mesh.scale.set(1.18, 1.18, 1.18);
+            
+            // Find data and update panel
+            const found = pillarMeshes.find(p => p.mesh === mesh);
+            if (found) {
+                updateInfoPanel(found.data);
+                
+                // Also highlight the corresponding button in list
+                highlightActivePillarButton(found.data.id);
+            }
+        }
+        
+        function highlightActivePillarButton(id) {
+            const buttons = document.querySelectorAll('#pillars-list button');
+            buttons.forEach((btn, index) => {
+                const data = pillarData[index];
+                if (data.id === id) {
+                    btn.classList.add('active', 'border-indigo-300', 'shadow-sm');
+                    btn.style.borderColor = '#6366f1';
+                } else {
+                    btn.classList.remove('active', 'border-indigo-300', 'shadow-sm');
+                    btn.style.borderColor = '';
+                }
+            });
+        }
+        
+        function updateInfoPanel(data) {
+            const panel = document.getElementById('info-panel');
+            const colorHex = '#' + data.color.toString(16).padStart(6, '0');
+            
+            panel.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-4 h-4 rounded-xl flex-shrink-0" style="background-color: ${colorHex}"></div>
+                        <h4 class="font-bold text-xl tracking-tight">${data.name}</h4>
+                    </div>
+                    
+                    <p class="text-[13.5px] leading-relaxed text-slate-600">${data.full}</p>
+                </div>
+                
+                <div class="pt-4 mt-auto">
+                    <button onclick="showStepGuide(${data.id})" 
+                            class="w-full py-2.5 text-xs font-bold tracking-wider bg-slate-900 hover:bg-black active:bg-slate-950 transition text-white rounded-2xl flex items-center justify-center gap-x-2">
+                        <span>GET DETAILED STEP-BY-STEP GUIDE</span>
+                    </button>
+                </div>
+            `;
+        }
+        
+        function showStepGuide(pillarId) {
+            const data = pillarData.find(p => p.id === pillarId);
+            if (!data) return;
+            
+            let steps = '';
+            
+            switch(pillarId) {
+                case 1:
+                    steps = `
+                        <div class="space-y-4 text-sm">
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">1</div> <div><strong>Validate your idea</strong> — Talk to 15-20 potential customers. Document pain points.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">2</div> <div><strong>Choose business structure</strong> — Sole prop, LLP or Pvt Ltd. We recommend starting simple.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">3</div> <div><strong>Register legally</strong> — Udyam Aadhaar (free), GST (if turnover >₹40L), Shop License.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">4</div> <div><strong>Open current account</strong> — Documents needed: PAN, Aadhaar, address proof, business registration.</div></div>
+                        </div>`;
+                    break;
+                case 2:
+                    steps = `
+                        <div class="space-y-4 text-sm">
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">1</div> <div><strong>Define your ICP</strong> — Ideal Customer Profile with demographics &amp; behaviors.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">2</div> <div><strong>Build basic brand assets</strong> — Logo, colors, Instagram + Google Business profile.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">3</div> <div><strong>Content + outreach plan</strong> — 3 posts/week + 20 DMs/day to target audience.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">4</div> <div><strong>Track &amp; optimize</strong> — Use free tools like Google Analytics + Meta Business Suite.</div></div>
+                        </div>`;
+                    break;
+                case 3:
+                    steps = `
+                        <div class="space-y-4 text-sm">
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">1</div> <div><strong>Calculate minimum capital</strong> — List all one-time + monthly recurring costs for first 6 months.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">2</div> <div><strong>Secure funding</strong> — Apply for Mudra loan (up to ₹10L) or bank MSME loan. JaiBot can help prepare documents.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">3</div> <div><strong>Set up cash flow tracker</strong> — Simple Google Sheet or free tool like Wave / Zoho Books.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">4</div> <div><strong>Build 3-month emergency fund</strong> — Aim for 3x monthly expenses in liquid savings.</div></div>
+                        </div>`;
+                    break;
+                case 4:
+                    steps = `
+                        <div class="space-y-4 text-sm">
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">1</div> <div><strong>Design in Spline or Blender</strong> — Create 3D scenes, product models or interactive elements.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">2</div> <div><strong>Export optimized assets</strong> — GLTF / GLB format with low poly count for web performance.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">3</div> <div><strong>Integrate with Three.js</strong> — Add to your website using &lt;canvas&gt; + basic JS setup (we provide boilerplate).</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">4</div> <div><strong>Host &amp; optimize</strong> — Use Vercel/Netlify. Add performance monitoring with Lighthouse.</div></div>
+                        </div>`;
+                    break;
+                case 5:
+                    steps = `
+                        <div class="space-y-4 text-sm">
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">1</div> <div><strong>Answer the 5 key questions</strong> — Business type, budget, online/offline, digital needs, 3D interest.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">2</div> <div><strong>Receive your custom plan</strong> — Numbered weekly milestones for the next 90 days.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">3</div> <div><strong>Weekly check-ins</strong> — Update JaiBot with progress. Roadmap evolves with you.</div></div>
+                            <div class="flex gap-4"><div class="step-number flex-shrink-0 mt-0.5">4</div> <div><strong>Launch milestone celebration</strong> — We help you plan your official launch campaign.</div></div>
+                        </div>`;
+                    break;
+            }
+            
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-5" onclick="this.remove()">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
+                        <div class="px-7 pt-6 pb-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="uppercase text-[10px] tracking-[1.5px] opacity-60">DETAILED GUIDE</div>
+                                    <div class="text-2xl font-semibold tracking-tight">${data.name}</div>
+                                </div>
+                                <button onclick="event.target.closest('.fixed').remove()" class="text-white/70 hover:text-white text-3xl leading-none mt-[-4px]">&times;</button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-7">
+                            ${steps}
+                            
+                            <div class="mt-7 pt-5 border-t flex gap-3">
+                                <button onclick="event.target.closest('.fixed').remove(); document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})" 
+                                        class="flex-1 py-3 text-sm font-bold bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition text-white rounded-2xl">
+                                    GENERATE FULL ROADMAP
+                                </button>
+                                <button onclick="event.target.closest('.fixed').remove()" 
+                                        class="flex-1 py-3 text-sm font-semibold border border-slate-300 hover:bg-slate-50 rounded-2xl">
+                                    CLOSE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function updateRotateButton() {
+            const btn = document.getElementById('auto-rotate-btn');
+            const text = document.getElementById('rotate-text');
+            
+            if (autoRotate) {
+                text.textContent = 'Pause Rotation';
+                btn.innerHTML = `<i class="fas fa-pause mr-2"></i> <span id="rotate-text">Pause Rotation</span>`;
+            } else {
+                text.textContent = 'Resume Rotation';
+                btn.innerHTML = `<i class="fas fa-play mr-2"></i> <span id="rotate-text">Resume Rotation</span>`;
+            }
+        }
+        
+        function toggleAutoRotate() {
+            autoRotate = !autoRotate;
+            updateRotateButton();
+        }
+        
+        function resetView() {
+            // Smooth reset animation
+            const startY = controlsGroup.rotation.y;
+            const startX = controlsGroup.rotation.x;
+            const targetY = 0.6;
+            const targetX = 0;
+            
+            let progress = 0;
+            const duration = 650;
+            const startTime = Date.now();
+            
+            function animateReset() {
+                const elapsed = Date.now() - startTime;
+                progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out
+                const eased = 1 - Math.pow(1 - progress, 3);
+                
+                controlsGroup.rotation.y = startY + (targetY - startY) * eased;
+                controlsGroup.rotation.x = startX + (targetX - startX) * eased;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animateReset);
+                } else {
+                    // Re-select first pillar
+                    if (pillarMeshes.length > 0) {
+                        selectPillar(pillarMeshes[0].mesh);
+                    }
+                }
+            }
+            
+            animateReset();
+            
+            // Resume auto rotate
+            setTimeout(() => {
+                autoRotate = true;
+                updateRotateButton();
+            }, 900);
+        }
+        
+        // Roadmap form handler
+        function initializeRoadmapForm() {
+            const form = document.getElementById('roadmap-form');
+            const resultDiv = document.getElementById('roadmap-result');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const business = document.getElementById('q1').value.trim() || "your new venture";
+                const budget = document.getElementById('q2').value;
+                const bizType = document.getElementById('q3').value;
+                const digitalNeed = document.getElementById('q4').value;
+                const wants3D = document.getElementById('q5').value;
+                
+                let html = `
+                    <div class="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-2xl p-7">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <div class="uppercase tracking-[1.5px] text-xs font-bold text-indigo-600">YOUR CUSTOM ROADMAP</div>
+                                <div class="text-2xl font-semibold tracking-tight text-slate-800 mt-1">For ${business}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-emerald-600 font-bold">90-DAY PLAN</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-5 text-sm">
+                `;
+                
+                // Step 1 - Always
+                html += `
+                    <div class="flex gap-4">
+                        <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-indigo-600 text-white text-xs font-black flex-shrink-0">1</span></div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Week 1-2: Legal &amp; Foundation</div>
+                            <div class="text-slate-600 mt-px">Register Udyam Aadhaar (free online). Apply for GST if projected turnover exceeds ₹40 lakhs. Open a dedicated current bank account. Get Shop &amp; Establishment license if operating from a physical location.</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Budget specific
+                if (budget === 'low') {
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-emerald-600 text-white text-xs font-black flex-shrink-0">2</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Week 3-5: Lean Launch Strategy</div>
+                                <div class="text-slate-600 mt-px">Focus on MVP. Total recommended starting capital: ₹75,000 – ₹2.2 Lakhs. Prioritize organic Instagram + WhatsApp outreach. Use free tools (Canva, Google Workspace, Carrd or Framer for landing page).</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (budget === 'medium') {
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-emerald-600 text-white text-xs font-black flex-shrink-0">2</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Week 3-6: Balanced Growth Setup</div>
+                                <div class="text-slate-600 mt-px">Allocate budget: 35% Product/Inventory, 30% Digital Marketing, 20% Operations &amp; Tools, 15% Emergency. Consider Mudra Shishu / Kishore loan. Build a proper website + basic CRM from day one.</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-emerald-600 text-white text-xs font-black flex-shrink-0">2</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Week 3-8: Professional Foundation</div>
+                                <div class="text-slate-600 mt-px">Invest in strong branding, professional website with 3D elements, initial team (virtual assistant or freelancer), and paid acquisition channels. Explore angel investment or bank funding if high-growth model.</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Digital presence
+                if (digitalNeed !== 'no') {
+                    let digitalText = '';
+                    if (digitalNeed === 'website') digitalText = 'Build a fast, mobile-first professional website.';
+                    else if (digitalNeed === 'app') digitalText = 'Start with a no-code MVP using FlutterFlow or Adalo, then move to custom development.';
+                    else digitalText = 'Build both a website (for SEO & trust) and a mobile app (for retention).';
+                    
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-violet-600 text-white text-xs font-black flex-shrink-0">3</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Digital Presence (${digitalNeed === 'both' ? 'Website + App' : digitalNeed})</div>
+                                <div class="text-slate-600 mt-px">${digitalText} ${wants3D === 'yes' ? 'Include interactive 3D product viewer or immersive hero section using Three.js or Spline — this dramatically increases engagement.' : ''}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Type specific
+                if (bizType === 'offline' || bizType === 'both') {
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-orange-600 text-white text-xs font-black flex-shrink-0">4</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Physical Setup</div>
+                                <div class="text-slate-600 mt-px">Secure Shop &amp; Establishment license + local permissions. Design customer experience. Start with a small pilot location or pop-up before committing to long lease.</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                if (wants3D === 'yes') {
+                    html += `
+                        <div class="flex gap-4">
+                            <div><span class="inline-flex w-6 h-6 items-center justify-center rounded-xl bg-pink-600 text-white text-xs font-black flex-shrink-0">5</span></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Stand Out with 3D Website</div>
+                                <div class="text-slate-600 mt-px">We will guide you through creating an immersive website. Use Spline for quick 3D scenes or Three.js + Blender for custom experiences. This positions you as a modern, premium brand.</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Final CTA
+                html += `
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center gap-3">
+                            <button onclick="contactJaiBot()" class="flex-1 sm:flex-none px-8 py-3 text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-2xl hover:brightness-105 transition">
+                                CONTINUE WITH JAIBOT
+                            </button>
+                            <button onclick="document.getElementById('roadmap-result').classList.add('hidden'); document.getElementById('q1').focus()" 
+                                    class="flex-1 sm:flex-none px-6 py-3 text-sm font-semibold border border-slate-300 rounded-2xl hover:bg-white transition">
+                                Create Another Roadmap
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <span class="text-[10px] text-emerald-600 font-medium">This roadmap is generated live • Real conversations with JaiBot give even deeper customization</span>
+                        </div>
+                    </div>
+                `;
+                
+                resultDiv.innerHTML = html;
+                resultDiv.classList.remove('hidden');
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        }
+        
+        function contactJaiBot() {
+            const msg = `Hi JaiBot! I'm interested in getting personalized business guidance. Can we start building my roadmap?`;
+            alert("Thank you! In a real deployment, this would open a chat window with JaiBot.\n\nFor now, please use the Roadmap Generator above or reply in this conversation with your business idea.");
+            
+            // Bonus: scroll to roadmap
+            setTimeout(() => {
+                document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        }
+        
+        function toggleMobileMenu() {
+            const nav = document.querySelector('nav');
+            const menu = document.createElement('div');
+            menu.className = `md:hidden fixed inset-0 bg-black/60 z-[200]`;
+            menu.innerHTML = `
+                <div class="bg-white w-3/4 max-w-[260px] h-full p-6" onclick="event.stopImmediatePropagation()">
+                    <div class="flex justify-between mb-8">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center">
+                                <span class="text-white text-2xl font-black">J</span>
+                            </div>
+                            <span class="font-display text-2xl font-semibold">JaiBot</span>
+                        </div>
+                        <button class="text-3xl text-slate-400 hover:text-slate-700" onclick="this.closest('.fixed').remove()">&times;</button>
+                    </div>
+                    
+                    <div class="flex flex-col text-lg">
+                        <a href="#services" class="py-3.5 border-b" onclick="this.closest('.fixed').remove()">Services</a>
+                        <a href="#demo" class="py-3.5 border-b" onclick="this.closest('.fixed').remove()">3D Experience</a>
+                        <a href="#roadmap" class="py-3.5 border-b" onclick="this.closest('.fixed').remove()">Roadmap Generator</a>
+                        <a href="#how" class="py-3.5 border-b" onclick="this.closest('.fixed').remove()">How it Works</a>
+                        
+                        <div class="pt-8">
+                            <button onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'}); this.closest('.fixed').remove()" 
+                                    class="w-full py-3.5 bg-slate-900 text-white rounded-2xl font-semibold text-sm">
+                                Generate My Roadmap
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(menu);
+            
+            menu.onclick = () => menu.remove();
+        }
+        
+        // Initialize everything
+        function initializeApp() {
+            initializeTailwind();
+            initThreeJS();
+            initializeRoadmapForm();
+            
+            // Easter egg: press "?" to reset 3D view
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '?') {
+                    e.preventDefault();
+                    resetView();
+                }
+            });
+            
+            // Make sure first pillar button looks active on load
+            setTimeout(() => {
+                const firstBtn = document.querySelector('#pillars-list button');
+                if (firstBtn) firstBtn.classList.add('border-indigo-300', 'shadow-sm');
+            }, 1500);
+            
+            // Console message for developers
+            console.log('%c[JaiBot] 3D website demo initialized successfully. Ready to publish!', 'color:#64748b; font-size:9px');
+        }
+        
+        // Boot the application
+        window.onload = initializeApp;
+    </script>
+</body>
+</html>
